@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إتمام الطلب</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#2563eb,#1e40af);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.form-box{
+background:white;
+width:100%;
+max-width:600px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#1e40af;
+}
+
+label{
+display:block;
+margin-bottom:5px;
+font-weight:bold;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e40af;
+}
+</style>
+</head>
+<body>
+
+<div class="form-box">
+
+<h1>إتمام الطلب</h1>
+
+<label>الاسم</label>
+<input type="text" id="name">
+
+<label>المنتج</label>
+<input type="text" id="product" readonly>
+
+<label>السعر</label>
+<input type="text" id="price" readonly>
+
+<label>رقم الهاتف</label>
+<input type="text" id="phone">
+
+<label>وصف الطلب</label>
+<textarea id="description"></textarea>
+
+<button onclick="sendOrder()">إرسال الطلب</button>
+
+</div>
+
+<script>
+
+const params=new URLSearchParams(window.location.search);
+
+document.getElementById("product").value=
+params.get("product") || "";
+
+document.getElementById("price").value=
+(params.get("price") || "") + " دينار";
+
+function sendOrder(){
+
+const name=document.getElementById("name").value;
+const product=document.getElementById("product").value;
+const price=document.getElementById("price").value;
+const phone=document.getElementById("phone").value;
+const description=document.getElementById("description").value;
+
+const msg=
+`طلب جديد
+
+الاسم: ${name}
+
+المنتج: ${product}
+
+السعر: ${price}
+
+رقم الهاتف: ${phone}
+
+الوصف:
+${description}`;
+
+window.open(
+"https://wa.me/21626832930?text="+encodeURIComponent(msg),
+"_blank"
+);
+
+}
+</script>
+
+</body>
+</html>

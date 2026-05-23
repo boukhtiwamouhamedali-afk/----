@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الخدمات</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma,sans-serif;
+}
+
+body{
+background:#f4f7ff;
+}
+
+header{
+background:linear-gradient(135deg,#2563eb,#1e40af);
+color:white;
+padding:60px 20px;
+text-align:center;
+}
+
+header h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+header p{
+opacity:.9;
+}
+
+.products{
+max-width:1200px;
+margin:auto;
+padding:40px 20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h2{
+color:#1e40af;
+margin-bottom:10px;
+}
+
+.price{
+font-size:28px;
+font-weight:bold;
+margin:15px 0;
+}
+
+.btn{
+display:block;
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+text-decoration:none;
+text-align:center;
+}
+
+.btn:hover{
+background:#1e40af;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>متجر الخدمات</h1>
+<p>اطلب الخدمة المناسبة لك بسهولة</p>
+</header>
+
+<section class="products">
+
+<div class="card">
+<h2>الخدمة الأولى</h2>
+<p>نيترو قيمينق + 2 بوست</p>
+<div class="price">30 دينار</div>
+<a class="btn" href="order.html?product=الخدمة الأولى&price=30">
+شراء
+</a>
+</div>
+
+<div class="card">
+<h2>الخدمة الثانية</h2>
+<p>انشاء سيرفر ديسكورد</p>
+<div class="price">6 دينار</div>
+<a class="btn" href="order.html?product=الخدمة الثانية&price=6">
+شراء
+</a>
+</div>
+
+<div class="card">
+<h2>الخدمة الثالثة</h2>
+<p>انشاء سيرفر ماينكرافت</p>
+<div class="price">7 دينار</div>
+<a class="btn" href="order.html?product=الخدمة الثالثة&price=7">
+شراء
+</a>
+</div>
+
+</section>
+
+</body>
+</html>
